@@ -196,6 +196,9 @@ Variables de la capa de datos (versión 2):
 > | Request quote | 7907003900 | GA4 (`ads_conversion_Request_quote_1`, page_view de /gracias) | Pedir presupuesto | Sí, **temporal** |
 > | Clic en teléfono | 7909800160 | Etiqueta GTM (`phone_click`) | Contacto | No (secundaria) |
 > | Compra | 7909260443 | Etiqueta `AW-…/H66j…` que **no existe** en GTM | Compra | No (secundaria; VAXA no vende online) |
+> | Llamadas desde anuncios | 179 (del sistema) | Google, desde la extensión de llamada (11 3023-6101); cuenta llamadas de 60 s o más | Llamada telefónica | **Sí** (objetivo `PHONE_CALL_LEAD / CALL_FROM_ADS` ofertable en la campaña) |
+>
+> - Las llamadas desde anuncios no necesitan una acción propia: la cuenta tiene activados los informes de llamadas y usa la acción predeterminada de Google (no aparece en la lista de acciones de la API, y la API no permite crear una `AD_CALL` nueva).
 >
 > - **Pendiente:** "Request quote" y "Lead formulario" cuentan el mismo formulario. Cuando "Lead formulario" registre su primera conversión, pasar "Request quote" a **secundaria**. Si no, cada pedido cuenta doble.
 > - "Clic en WhatsApp" es una señal más débil que un presupuesto: abrir el chat no garantiza que la persona escriba. Si hay muchos clics y pocas consultas reales, volver a secundaria o bajarle el valor.
