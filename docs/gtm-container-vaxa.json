@@ -11,7 +11,7 @@
       "accountId": "0",
       "containerId": "0",
       "name": "VAXA",
-      "publicId": "GTM-XXXXXXX",
+      "publicId": "GTM-PVVRNLH3",
       "usageContext": [
         "WEB"
       ]
@@ -292,7 +292,6 @@
         "tagFiringOption": "ONCE_PER_EVENT",
         "name": "Ads - Conversión Lead (PRINCIPAL)",
         "type": "awct",
-        "paused": true,
         "firingTriggerId": [
           "102"
         ],
@@ -321,7 +320,6 @@
         "tagFiringOption": "ONCE_PER_EVENT",
         "name": "Ads - Conversión WhatsApp (secundaria)",
         "type": "awct",
-        "paused": true,
         "firingTriggerId": [
           "100"
         ],
@@ -345,7 +343,6 @@
         "tagFiringOption": "ONCE_PER_EVENT",
         "name": "Ads - Conversión Teléfono (secundaria)",
         "type": "awct",
-        "paused": true,
         "firingTriggerId": [
           "101"
         ],
@@ -725,7 +722,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "G-XXXXXXXXXX"
+            "value": "G-3VSYE8K19X"
           }
         ]
       },
@@ -740,7 +737,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "XXXXXXXXXX"
+            "value": "18573832619"
           }
         ]
       },
@@ -755,7 +752,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "XXXXXXXXXXXXXXXXXXX"
+            "value": "KBghCPXwzrsdEKvj2JhF"
           }
         ]
       },
@@ -770,7 +767,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "XXXXXXXXXXXXXXXXXXX"
+            "value": "j6C3CN3x17sdEKvj2JhF"
           }
         ]
       },
@@ -785,7 +782,7 @@
           {
             "type": "TEMPLATE",
             "key": "value",
-            "value": "XXXXXXXXXXXXXXXXXXX"
+            "value": "Lj0QCODx17sdEKvj2JhF"
           }
         ]
       },
