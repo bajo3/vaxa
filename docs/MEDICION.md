@@ -2,14 +2,16 @@
 
 Este documento explica qué quedó instalado en el sitio y qué falta configurar en las plataformas.
 
-> **Estado actual:** el código está listo y probado en local. Todavía **no se mide nada en producción**, porque faltan:
+> **Estado al 19/11/2026:** la medición de Google ya funciona en producción (`vaxasrl.com.ar`).
 >
-> 1. Los IDs reales de GTM, GA4, Google Ads y Meta.
-> 2. Publicar el contenedor de GTM.
-> 3. Subir los cambios a Hostinger.
-> 4. Probar el formulario con el `mail()` del hosting.
+> - GTM `GTM-PVVRNLH3` publicado (versión 3) con GA4 y las conversiones de Google Ads.
+> - Verificado en vivo: el clic en WhatsApp y el clic en teléfono llegan a Google Ads con su etiqueta.
 >
-> Hasta que se complete todo eso, no hay conversiones operativas.
+> Falta:
+>
+> 1. Confirmar la conversión del formulario con el primer pedido real (ver §9).
+> 2. Bajar "Request quote" (GA4) a secundaria cuando entre el primer "Lead formulario" (ver §5.4).
+> 3. Meta: cargar el ID del píxel y despausar sus etiquetas (§5.5).
 
 ---
 
@@ -119,6 +121,24 @@ Los botones genéricos ("Presupuesto", el flotante) quedan como `general`.
 
 ### 5.2 Google Tag Manager
 
+> **Hecho (19/11/2026).** Contenedor `GTM-PVVRNLH3` (cuenta "Vaxa"), versión 3, "Conversiones Google Ads: Lead, WhatsApp y Telefono + eventos GA4".
+>
+> - Se importó este JSON con **Combinar**.
+> - Se borró la etiqueta importada "GA4 - Google tag" porque duplicaba la que ya existía ("Google Analytics G-3VSYE8K19X", Inicialización - Todas las páginas). Esa quedó como la única etiqueta de Google de GA4.
+> - Las etiquetas de Meta siguen **pausadas** (no hay ID de píxel).
+> - Si algo falla: **Versiones** → versión 2 → Publicar.
+>
+> | Constante | Valor |
+> |---|---|
+> | `CONST - GA4 Measurement ID` | `G-3VSYE8K19X` |
+> | `CONST - Google Ads Conversion ID` | `18573832619` |
+> | `CONST - Ads Label Lead` | `KBghCPXwzrsdEKvj2JhF` |
+> | `CONST - Ads Label WhatsApp` | `j6C3CN3x17sdEKvj2JhF` |
+> | `CONST - Ads Label Phone` | `Lj0QCODx17sdEKvj2JhF` |
+> | `CONST - Meta Pixel ID` | pendiente (`000000000000000`) |
+
+Pasos originales, por si hay que rehacerlo:
+
 1. Crear el contenedor web en tagmanager.google.com.
 2. Poner su ID en `js/consent.js`, en `gtmId: "GTM-XXXXXXX"`. Es **el único lugar del sitio** donde va.
 3. Importar el contenedor: **Admin → Importar contenedor** → elegir `docs/gtm-container-vaxa.json` → espacio de trabajo nuevo → **Combinar**.
@@ -166,6 +186,20 @@ Variables de la capa de datos (versión 2):
 6. **Vincular Google Ads:** Administrar → Vinculaciones de productos → Google Ads.
 
 ### 5.4 Google Ads
+
+> **Hecho (19/11/2026).** Cuenta `697-411-3196` (ARS), campaña Performance Max "Completa". Así quedaron las acciones de conversión:
+>
+> | Acción | ID | Origen | Categoría | ¿Optimiza la campaña? |
+> |---|---|---|---|---|
+> | Lead formulario | 7909652597 | Etiqueta GTM (`generate_lead`) | Enviar formulario | **Sí (principal)** |
+> | Clic en WhatsApp | 7909800157 | Etiqueta GTM (`whatsapp_click`) | Contacto | **Sí (principal)**, para darle más señal a Performance Max |
+> | Request quote | 7907003900 | GA4 (`ads_conversion_Request_quote_1`, page_view de /gracias) | Pedir presupuesto | Sí, **temporal** |
+> | Clic en teléfono | 7909800160 | Etiqueta GTM (`phone_click`) | Contacto | No (secundaria) |
+> | Compra | 7909260443 | Etiqueta `AW-…/H66j…` que **no existe** en GTM | Compra | No (secundaria; VAXA no vende online) |
+>
+> - **Pendiente:** "Request quote" y "Lead formulario" cuentan el mismo formulario. Cuando "Lead formulario" registre su primera conversión, pasar "Request quote" a **secundaria**. Si no, cada pedido cuenta doble.
+> - "Clic en WhatsApp" es una señal más débil que un presupuesto: abrir el chat no garantiza que la persona escriba. Si hay muchos clics y pocas consultas reales, volver a secundaria o bajarle el valor.
+> - El etiquetado automático (gclid) ya está activado.
 
 **Recomendación: usar conversiones nativas de Ads desde GTM** y no importar las de GA4. Funcionan aunque la persona rechace la analítica, porque Consent Mode envía pings sin cookies. Además, usan `orderId` para deduplicar.
 
@@ -294,9 +328,11 @@ Nomenclatura sugerida para `utm_campaign`: `servicio_tema_mesaño`, por ejemplo 
 ### No probado (requiere cuentas o el hosting)
 
 - [ ] `api/presupuesto.php` real: no hay PHP en la máquina local. Probarlo en Hostinger enviando un pedido y confirmando que llega el mail.
-- [ ] El import del contenedor de GTM y el disparo de las etiquetas.
-- [ ] La recepción en GA4, Google Ads y Meta.
-- [ ] Meta CAPI.
+- [x] El import del contenedor de GTM y su publicación (versión 3, 19/11/2026).
+- [x] En vivo, con las cookies aceptadas: el clic en WhatsApp dispara la conversión de Ads con `label=j6C3CN3x17sdEKvj2JhF`, y el clic en teléfono con `label=Lj0QCODx17sdEKvj2JhF`. GA4 recibe `phone_click`. Se comprobó leyendo las peticiones a `googleadservices.com/pagead/conversion/18573832619/`.
+- [ ] La conversión "Lead formulario" (`generate_lead` → `label=KBghCPXwzrsdEKvj2JhF`). No se probó para no mandar un pedido real; se confirma con el primero que entre.
+- [ ] La vista previa de GTM con Tag Assistant: no se pudo usar desde el navegador integrado de Claude. Probarla desde Chrome.
+- [ ] Meta (píxel y CAPI).
 
 ### Paso a paso en producción
 
@@ -322,6 +358,6 @@ Nomenclatura sugerida para `utm_campaign`: `servicio_tema_mesaño`, por ejemplo 
 3. **WhatsApp Business con etiquetas** o un CRM simple, para medir cuántas conversaciones terminan en presupuesto.
 4. **Conversiones mejoradas de Google Ads** (teléfono hasheado desde el formulario), con la política actualizada.
 5. Activar `meta_send_phone` y CAPI para mejorar el matching de Meta.
-6. **Canonical y sitemap:** apuntan a `www.vaxafumigaciones.com` y no a `vaxasrl.com.ar`. Conviene unificarlos con el dominio real.
+6. **Canonical y sitemap:** apuntan a `www.vaxafumigaciones.com` y no a `vaxasrl.com.ar`. Al 19/11/2026 ese dominio **no existe** (no resuelve DNS), así que conviene unificarlos cuanto antes con el dominio real.
 7. Sacar la demo `js/analytics.js` y `/admin`, que quedan redundantes con GA4.
 8. **Seguimiento de llamadas reales** (número de desvío de Google Ads o un servicio de call tracking), si el teléfono pasa a ser un canal importante.
