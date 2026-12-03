@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.vaxafumigaciones.com/sitemap.xml
+Sitemap: https://vaxasrl.com.ar/sitemap.xml
